@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: بناء واختبار
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تثبيت .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: استعادة الحزم
+        run: dotnet restore
+
+      - name: البناء
+        run: dotnet build --no-restore --configuration Release
+
+      - name: الاختبارات
+        run: dotnet test --no-build --configuration Release --verbosity normal
