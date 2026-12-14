@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BookSystem.Application/BookSystem.Application.csproj" />
+    <Project Path="src/BookSystem.Domain/BookSystem.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BookSystem.Domain.Tests/BookSystem.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
